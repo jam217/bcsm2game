@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="一款以架空宫廷与世情为背景的高自由度文字冒险游戏原型。">
+  <title>未定名 · 宫廷纪事</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" aria-label="游戏画面">
+      <div id="cover-screen" class="screen active">
+        <div class="cover-image"></div>
+        <div class="cover-vignette"></div>
+        <div class="cover-content">
+          <div class="cover-title-kicker">一卷风云 · 半生浮沉</div>
+          <h1 id="game-title">未定名</h1>
+          <div class="title-rule"><i></i><span>✦</span><i></i></div>
+          <nav class="cover-menu" aria-label="主菜单">
+            <button data-action="cover-start" class="cover-link primary">开始新篇</button>
+            <button data-action="cover-continue" class="cover-link">继续旧梦</button>
+            <button data-action="cover-multiplayer" class="cover-link">双人共游</button>
+            <button data-action="cover-settings" class="cover-link">设置</button>
+            <button data-action="cover-update" class="cover-link">更新</button>
+          </nav>
+          <div class="cover-footnote">山河为局 · 众生为棋</div>
+        </div>
+        <button class="corner-fullscreen" data-action="fullscreen" aria-label="全屏" title="全屏"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6H6v12M30 6h12v12M6 30v12h12M42 30v12H30"/></svg></button>
+      </div>
+
+      <section id="create-screen" class="screen page-screen">
+        <div class="page-bg create-bg"></div>
+        <header class="page-heading"><button class="text-back" data-action="back-cover">返</button><div><span class="eyebrow">新篇初启</span><h2>立身于世</h2></div></header>
+        <div id="create-content" class="page-content"></div>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div id="scene-background" class="scene-background"></div>
+        <div class="scene-shade"></div>
+        <header class="hud-top">
+          <button id="time-pill" class="time-pill" data-action="toggle-time" aria-label="收起或展开时间信息">
+            <span class="time-avatar" id="time-avatar">晟</span>
+            <span class="time-copy"><b id="time-year">大晟 · 景和元年</b><small id="time-date">正月 · 上旬 · 晨</small></span>
+          </button>
+          <div class="currency-pill"><span class="coin-mark">◇</span><span id="silver-value">1,200</span><small>两</small></div>
+        </header>
+        <div class="scene-location"><span id="location-region">后宫</span><i>·</i><b id="location-name">用户寝殿</b></div>
+        <div id="user-sprite" class="user-sprite"><img id="user-portrait" alt="玩家立绘"></div>
+        <div id="npc-sprite" class="npc-sprite hidden"><img id="npc-portrait" alt="当前人物立绘"><span id="npc-name-tag"></span></div>
+        <nav class="side-nav" aria-label="游戏菜单">
+          <button data-action="open-map"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="3"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg></span><span>地图</span></button>
+          <button data-action="open-characters"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="7"/><path d="M10 41c1-8 6-13 14-13s13 5 14 13"/></svg></span><span>人物</span></button>
+          <button data-action="open-inventory"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18l5 6v26H10V8z"/><path d="M15 8v8h18V8M17 24h14M17 31h14"/></svg></span><span>背包</span></button>
+          <button data-action="open-attributes"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 37V25M20 37V15M29 37V20M38 37V9M8 41h34"/></svg></span><span>属性</span></button>
+          <button data-action="open-journal"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20v33H14zM19 17h10M19 24h10M19 31h7"/><path d="M10 12v33h20"/></svg></span><span>记事</span></button>
+          <button data-action="open-menu"><span class="nav-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28M10 24h28M10 34h28"/></svg></span><span>菜单</span></button>
+        </nav>
+        <div class="time-controls">
+          <button data-action="advance-period" title="推进一时辰">过时</button>
+          <button data-action="advance-month" title="转月">转月</button>
+          <button data-action="advance-year" title="转年">转年</button>
+        </div>
+        <section class="dialogue-area" id="dialogue-area" data-action="dialogue-next" aria-label="对话，点击继续">
+          <img id="dialogue-ornament" class="dialogue-ornament" src="https://cool-king-51ee.jam34222220han.workers.dev/" alt="">
+          <div class="dialogue-inner">
+            <div id="speaker-name" class="speaker-name"></div>
+            <p id="dialogue-text">风从宫墙外来，吹动檐下风铃。新的一日，正要开始。</p>
+          </div>
+          <button id="auto-button" class="auto-button" data-action="toggle-auto" aria-label="自动播放" title="自动播放">▷</button>
+        </section>
+        <button class="game-fullscreen" data-action="fullscreen" aria-label="全屏" title="全屏"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6H6v12M30 6h12v12M6 30v12h12M42 30v12H30"/></svg></button>
+      </section>
+
+      <section id="page-screen" class="screen page-screen">
+        <div id="page-background" class="page-bg"></div>
+        <header class="page-heading"><button class="text-back" data-action="page-back">返</button><div><span id="page-eyebrow" class="eyebrow">档案</span><h2 id="page-title">页面</h2></div><div class="page-heading-tools" id="page-tools"></div></header>
+        <div id="page-content" class="page-content"></div>
+      </section>
+
+      <section id="map-screen" class="screen map-screen">
+        <div class="map-image" id="map-image"></div>
+        <div class="map-darken"></div>
+        <header class="map-heading"><button class="text-back" data-action="close-map">返</button><div><span class="eyebrow">山河万里</span><h2>择一处去</h2></div><div class="map-region-tabs" id="map-region-tabs"></div></header>
+        <div id="map-location-list" class="map-location-list"></div>
+        <div class="map-bottom-note" id="map-note">点选地点，前往一探。</div>
+      </section>
+
+      <section id="overlay-screen" class="screen overlay-screen">
+        <div class="overlay-backdrop" data-action="close-overlay"></div>
+        <div id="overlay-content" class="overlay-content"></div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <div id="rotate-warning" class="rotate-warning">
+    <div class="rotate-phone"><span></span></div>
+    <p>请将设备横向放置</p>
+  </div>
+  <input id="import-save-input" type="file" accept="application/json,.json" hidden>
+  <input id="asset-file-input" type="file" accept="image/*" multiple hidden>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
