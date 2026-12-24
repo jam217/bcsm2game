@@ -1,0 +1,235 @@
+/* 基础重置与1920×1080等比缩放舞台 */
+:root {
+  --bg-black: #000000;
+  --ink: #0f0d0b;
+  --ink-soft: rgba(15, 13, 11, 0.72);
+  --gold: #c9a96e;
+  --gold-light: #ead4a5;
+  --gold-dim: rgba(201, 169, 110, 0.34);
+  --gold-faint: rgba(201, 169, 110, 0.16);
+  --text-main: #f3ead8;
+  --text-sub: #d7c7ad;
+  --danger: #c96c5b;
+  --jade: #86b39b;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "KaiTi", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-black);
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-serif);
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  background: rgba(16, 13, 11, 0.45);
+  border: none;
+  border-bottom: 1px solid var(--gold-dim);
+  outline: none;
+  font-size: 30px;
+  padding: 8px 12px;
+  color: var(--text-main);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-bottom-color: var(--gold-light);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 隐藏滚动条，保留滑动功能 */
+.scroll-hidden {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 外层视口：纯黑留边 */
+#viewport {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-black);
+  overflow: hidden;
+}
+
+/* 固定1920×1080设计尺寸，等比缩放居中 */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(1);
+  overflow: hidden;
+  background: #0d0b09;
+}
+
+/* 全局背景图：绝不做任何翻转 */
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #120f0c;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: none;
+  z-index: 1;
+  transition: background-image 0.35s ease, filter 0.35s ease;
+}
+
+/* 轻度背景压暗层，仅在非封面全屏页微调文字对比度 */
+.stage-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+#stage[data-mode="cover"] .stage-tint {
+  background: transparent;
+}
+
+#stage[data-mode="game"] .stage-tint {
+  background: transparent;
+}
+
+#stage[data-mode="page"] .stage-tint {
+  background: linear-gradient(90deg, rgba(12, 10, 8, 0.72) 0%, rgba(12, 10, 8, 0.48) 55%, rgba(12, 10, 8, 0.56) 100%);
+}
+
+#stage[data-mode="settings"] .stage-tint {
+  background: linear-gradient(90deg, rgba(12, 10, 8, 0.42) 0%, rgba(12, 10, 8, 0.24) 60%, rgba(12, 10, 8, 0.36) 100%);
+}
+
+/* 屏层严格互斥 */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  z-index: 10;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* 右上全屏按钮：始终可见且淡雅，点空白处更亮 */
+.fullscreen-button {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  width: 56px;
+  height: 56px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  opacity: 0.72;
+  pointer-events: auto;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.fullscreen-button.revealed {
+  opacity: 0.96;
+}
+
+.fullscreen-button:active {
+  transform: scale(0.92);
+}
+
+.fullscreen-button svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+/* 轻提示 */
+.toast {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  padding: 14px 48px;
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  background: linear-gradient(90deg, transparent 0%, rgba(14, 11, 9, 0.85) 18%, rgba(14, 11, 9, 0.85) 82%, transparent 100%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 竖屏旋转提示 */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0d0b09;
+  color: var(--gold-light);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.rotate-icon {
+  width: 112px;
+  height: 112px;
+}
+
+.rotate-text {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--text-main);
+}
+
+@media (orientation: portrait) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
