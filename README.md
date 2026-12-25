@@ -1,2 +1,1 @@
 # bcsm2game
-gemini
