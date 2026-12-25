@@ -27,7 +27,7 @@ jobs:
               if unzip -Z1 "$z" | grep -q '^site/index.html$'; then
                 unzip -o "$z" -x '.github/*'
               else
-                echo "::warning::$z 里没有 site/index.html，已跳过"
+                unzip -o -j "$z" '*.mp3' -d site/audio || echo "::warning::$z 里没有可用的文件，已跳过"
               fi
               rm "$z"
             done
