@@ -17,12 +17,20 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: unzip
         run: |
-          if [ -f update.zip ]; then
-            unzip -Z1 update.zip | grep -q '^site/index.html$'
-            unzip -o update.zip -x '.github/*'
-            rm update.zip
+          mapfile -t zips < <(for f in *.zip; do [ -f "$f" ] && echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -n | cut -d' ' -f2-)
+          if [ ${#zips[@]} -gt 0 ]; then
+            for z in "${zips[@]}"; do
+              if unzip -Z1 "$z" | grep -q '^site/index.html$'; then
+                unzip -o "$z" -x '.github/*'
+              else
+                echo "::warning::$z 里没有 site/index.html，已跳过"
+              fi
+              rm "$z"
+            done
             git config user.name github-actions
             git config user.email github-actions@github.com
             git add -A
