@@ -21,6 +21,14 @@ jobs:
           fetch-depth: 0
       - name: unzip
         run: |
+          if ls "site/audio/jin zhang"*.mp3 >/dev/null 2>&1; then
+          mv "site/audio/jin zhang"*.mp3 site/audio/jin-zhang.mp3
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "rename"
+          git push
+          fi
           mapfile -t zips < <(for f in *.zip; do [ -f "$f" ] && echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -n | cut -d' ' -f2-)
           if [ ${#zips[@]} -gt 0 ]; then
             for z in "${zips[@]}"; do
